@@ -1,0 +1,118 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+title Pressure Monitor Lab3 - Class Diagram
+
+package "Model" {
+  class Date {
+    -year_: int
+    -month_: int
+    -day_: int
+    +Date(date_str: string)
+    +to_string(): string
+    +get_year(): int
+    +get_month(): int
+    +get_day(): int
+  }
+
+  class PressureMeasurement {
+    -date_: Date
+    -altitude_: double
+    -value_: int
+    +PressureMeasurement(date_str: string, altitude: double, value: int)
+    +PressureMeasurement(date: Date, altitude: double, value: int)
+    +to_file_string(): string
+    +get_date(): Date
+    +get_altitude(): double
+    +get_value(): int
+  }
+
+  class Parser {
+    +parse_line(line: string): PressureMeasurement
+  }
+
+  class FileLine {
+    +number: size_t
+    +text: string
+  }
+
+  class FileReader {
+    +read_lines(filename: string): vector<FileLine>
+  }
+
+  class Storage {
+    -measurements_: vector<PressureMeasurement>
+    +add(measurement: PressureMeasurement): void
+    +remove_at(index: size_t): bool
+    +get_all(): vector<PressureMeasurement>
+    +size(): size_t
+    +is_empty(): bool
+    +clear(): void
+  }
+
+  class Logger {
+    -log_file_path_: string
+    +Logger(log_file_path: string)
+    +log_warning(message: string): void
+    +log_file_path(): string
+  }
+
+  class PressureMonitorModel {
+    -storage_: Storage
+    -file_reader_: FileReader
+    -parser_: Parser
+    -logger_: Logger
+    +load_from_file(filename: string): LoadResult
+    +load_from_first_available(candidates: vector<string>, loaded_path: string, result: LoadResult): bool
+    +save_to_file(filename: string): void
+    +add_measurement(date_str: string, altitude: double, value: int): void
+    +remove_measurement(index: size_t): bool
+    +measurements(): vector<PressureMeasurement>
+  }
+
+  class LoadResult {
+    +loaded_count: size_t
+    +skipped_count: size_t
+  }
+
+  class PressureMonitorException
+  class ValidationException
+  class ParseException
+  class FileReadException
+  class FileWriteException
+
+  ValidationException --|> PressureMonitorException
+  ParseException --|> PressureMonitorException
+  FileReadException --|> PressureMonitorException
+  FileWriteException --|> PressureMonitorException
+
+  PressureMeasurement *-- Date
+  Storage o-- PressureMeasurement
+  FileReader ..> FileLine
+  Parser ..> PressureMeasurement
+  PressureMonitorModel *-- Storage
+  PressureMonitorModel *-- FileReader
+  PressureMonitorModel *-- Parser
+  PressureMonitorModel *-- Logger
+  PressureMonitorModel ..> LoadResult
+}
+
+package "View" {
+  class CliView {
+    -model_: PressureMonitorModel
+    +run(): int
+  }
+
+  class PressureMonitorWindow {
+    -model_: PressureMonitorModel
+    +on_load(): void
+    +on_save(): void
+    +on_add(): void
+    +on_remove(): void
+  }
+}
+
+CliView --> PressureMonitorModel : uses
+PressureMonitorWindow --> PressureMonitorModel : uses
+
+@enduml

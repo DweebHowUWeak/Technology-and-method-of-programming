@@ -1,0 +1,5 @@
+# Пример файла команд для Lab4
+ADD 2025.03.20,120.5,755
+ADD 2025.03.21,80.0,742
+REM pressure < 745
+SAVE data/after_commands.txt

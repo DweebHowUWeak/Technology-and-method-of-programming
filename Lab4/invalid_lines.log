@@ -1,0 +1,8 @@
+[2026-03-27 10:34:59] data.txt:9: Invalid measurement values: Month must be in range [1, 12] | line='2025.20.01 150.0 745'
+[2026-03-27 10:34:59] data.txt:10: Line must match: YYYY.MM.DD <altitude> <pressure> | line='this is broken data'
+[2026-03-27 10:35:05] /home/tzk/code/c++/Technology-and-method-programming/Lab4/commands.txt:2: Altitude must be a valid number | line='ADD 2025.03.20,120.5,755'
+[2026-03-27 10:35:05] /home/tzk/code/c++/Technology-and-method-programming/Lab4/commands.txt:3: Altitude must be a valid number | line='ADD 2025.03.21,80.0,742'
+[2026-03-27 10:35:31] data.txt:9: Invalid measurement values: Month must be in range [1, 12] | line='2025.20.01 150.0 745'
+[2026-03-27 10:35:31] data.txt:10: Line must match: YYYY.MM.DD <altitude> <pressure> | line='this is broken data'
+[2026-03-27 10:35:33] data.txt:9: Invalid measurement values: Month must be in range [1, 12] | line='2025.20.01 150.0 745'
+[2026-03-27 10:35:33] data.txt:10: Line must match: YYYY.MM.DD <altitude> <pressure> | line='this is broken data'
